@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Psyence Biomedical Ltd. (Nasdaq: PBM) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Psyence BioMed (Nasdaq: PBM) investor relations page. Not affiliated with Psyence Biomedical Ltd.; the official IR site is https://psyencebiomed.com/investors/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;500;800&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,300..600;1,8..144,400&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#10403b,accent=#127369,accent-2=#65bc7b,accent-3=#8aa6a3" --strategy committed  (committed)
+     accent   #127369 oklch(0.501 0.084 184)
+     accent-2 #65bc7b oklch(0.724 0.127 150.4)
+     accent-3 #8aa6a3 oklch(0.703 0.031 188.5)
+     deep     #10403b oklch(0.338 0.051 185.2)
+     measured: white on --accent-ink 6.82:1, --accent-ink on --paper 6.63:1, --text-mid on --tint 5.64:1 */
+  --H: 185.2; --Hn: 185.2;
+  --accent:        oklch(0.501 0.084 184); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.501 0.084 184 / 0.14);
+  --accent-lt:     oklch(0.86 0.067 184); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.081 184); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.070 184); /* hover */
+  --accent-2:      oklch(0.724 0.127 150.4); /* real */
+  --accent-2-lt:   oklch(0.86 0.101 150.4);
+  --accent-2-ink:  oklch(0.46 0.125 150.4);
+  --accent-3:      oklch(0.703 0.031 188.5); /* REAL sage #8aa6a3: the colour field (hand override) */
+  --accent-3-lt:   oklch(0.86 0.045 188.5);
+  --accent-3-ink:  oklch(0.46 0.031 188.5);
+  --ink:           oklch(0.26 0.019 185.2); /* headings */
+  --deep:          oklch(0.338 0.051 185.2); /* REAL #10403b, the site's heading teal (hand override of the derived L.25) */
+  --deep-2:        oklch(0.24 0.040 185.2); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 185.2);
+  --card:          oklch(0.996 0.004 185.2);
+  --tint:          oklch(0.965 0.020 185.2); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.033 185.2); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.019 185.2);
+  --text-mid:      oklch(0.49 0.019 185.2);
+  --line:          oklch(0.30 0.010 185.2 / 0.13);
+  --line-d:        oklch(0.98 0.020 185.2 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.070 184 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.020 185.2 / 0.05);
+  --serif:         'Roboto', system-ui, sans-serif;
+  --sans:          'Roboto Serif', Georgia, serif;
+  --mono:          'Fragment Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:337px){.nav-tick{display:none}}
+/* mc:layer */
+/* ===== Psyence BioMed visible layer: full-bleed-split. Roboto display (the site's own face), set in the
+   wordmark's contrast of heavy and hairline weights; Roboto Serif body; Fragment Mono labels.
+   Committed on the real heading teal #10403b; sage #8aa6a3 is the one colour field; green #65bc7b fills only. ===== */
+
+body{font-family:var(--sans);font-optical-sizing:auto}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.02;font-weight:300}
+h2{font-size:clamp(1.9rem,3.5vw,2.85rem);font-weight:300;line-height:1.08}
+h2::first-line{font-weight:500}
+h3{font-size:1.18rem;font-weight:500;letter-spacing:0}
+.hv{font-weight:800;letter-spacing:-.03em}
+.hl{font-weight:200}
+p{max-width:66ch}
+sup.fn{font-family:var(--mono);font-size:.6em;line-height:0;margin-left:1px}
+sup.fn a{color:var(--accent-ink);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+sup.fn+sup.fn{margin-left:3px}
+.sec-dark sup.fn a,.hero sup.fn a{color:var(--accent-2-lt)}
+[id]{scroll-margin-top:84px}
+
+/* ---------- nav: dark teal, so the real white mark reads ---------- */
+.site-nav{background:var(--deep-2);border-bottom-color:var(--line-d)}
+.site-nav .nav-links a:not(.btn){color:oklch(0.9 0.015 185.2)}
+.site-nav .nav-links a:not(.btn):hover,.site-nav .nav-links a.active{color:#fff}
+.site-nav .nav-links a.active{text-decoration-color:var(--accent-2)}
+.site-nav .nav-burger span{background:#fff}
+.site-nav .btn-primary,.btn-on-dark{background:var(--accent-2);color:var(--deep-2)}
+.site-nav .btn-primary:hover,.btn-on-dark:hover{background:var(--accent-2-lt)}
+.site-nav :focus-visible{outline-color:var(--accent-2-lt)}
+
+/* ---------- the split: one 50/50 seam, text on the wrap edge, the mass half sized by the copy ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:clip}
+.half{position:relative;min-width:0}
+.half-in{padding:clamp(64px,7.5vw,104px) clamp(30px,4.4vw,68px)}
+.split>.half:first-child>.half-in{padding-left:max(22px,calc(100% - var(--wrap)/2))}
+.split>.half:last-child>.half-in{padding-right:max(22px,calc(100% - var(--wrap)/2))}
+.half-in>*+*{margin-top:20px}
+.half.photo{margin:0;min-height:440px}
+.half.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 22px 11px;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;color:#fff;background-color:oklch(0.24 0.040 185.2 / .88)}
+#programs .half.photo img{object-position:38% 50%}
+#npx5 .half.photo img{object-position:62% 50%}
+#ibogaine .half.photo img{object-position:30% 50%}
+
+/* ---------- hero: copy on deep teal, the bonded-hexagon structure on the art half ---------- */
+.hero{padding:0;color:oklch(0.92 0.012 185.2)}
+.hero h1{color:#fff;margin-top:4px}
+.hero .lead{color:oklch(0.9 0.015 185.2)}
+.hero .eyebrow{color:var(--accent-2-lt)}
+.hero .eyebrow::before{background:var(--accent-2)}
+.hero-copy>.half-in{padding-top:clamp(56px,6.5vw,92px);padding-bottom:clamp(48px,5.5vw,80px)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-d);margin-top:34px!important}
+.proofs>div{padding:20px 18px 0 0}
+.proofs>div+div{padding-left:18px;border-left:1px solid var(--line-d)}
+.proofs dt{font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,2.9vw,2.6rem);line-height:1;letter-spacing:-.03em;color:#fff}
+.proofs dd{margin:9px 0 0;font-size:.88rem;line-height:1.45;color:oklch(0.86 0.015 185.2)}
+.hero-art{display:grid;place-items:center;min-height:560px;padding:56px 28px}
+.hero-svg{width:min(100%,600px);height:auto;overflow:visible}
+.hx-lattice{fill:none;stroke:oklch(0.86 0.045 188.5 / .10);stroke-width:1}
+.hx{stroke-width:3;stroke-linejoin:round}
+.hx-side{fill:oklch(0.98 0.02 185.2 / .04);stroke:var(--accent-3-lt)}
+.hx-core{fill:var(--accent-2);stroke:var(--accent-2-lt)}
+.hx-bond{fill:none;stroke:var(--accent-3-lt);stroke-width:3;stroke-linecap:round}
+.hx-node{fill:var(--accent-2);stroke:var(--deep);stroke-width:3}
+.hx-l,.hx-c,.hx-s{text-anchor:middle;font-family:var(--serif)}
+.hx-l{font-size:25px;font-weight:500;fill:#fff}
+.hx-s{font-family:var(--mono);font-size:17px;letter-spacing:.12em;text-transform:uppercase;fill:oklch(0.93 0.03 188.5)}
+.hx-c{font-size:40px;font-weight:800;letter-spacing:.04em;fill:var(--deep-2)}
+.hx-charge{fill:#fff;stroke:var(--accent-2);stroke-width:4;transform:translate(var(--cx),var(--cy))}
+.motif-charge{animation:hx-run 7.5s var(--ease) infinite}
+@keyframes hx-run{0%{transform:translate(var(--ax),var(--ay))}38%,48%{transform:translate(var(--bx),var(--by))}86%,100%{transform:translate(var(--cx),var(--cy))}}
+.motif-node{animation:hx-pulse 3.8s ease-in-out infinite;animation-delay:calc(var(--i) * .6s)}
+@keyframes hx-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.motif-drift{animation:hx-drift 46s ease-in-out infinite alternate}
+@keyframes hx-drift{0%{transform:translate(0,0)}100%{transform:translate(-26px,15px)}}
+.motif-toggle{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:8px;cursor:pointer;border:1.5px solid var(--line-d);background:transparent;color:oklch(0.92 0.012 185.2)}
+.motif-toggle:hover{border-color:var(--accent-2)}
+.motif-toggle-d{position:absolute;right:max(22px,calc(100% - var(--wrap)/2));bottom:22px}
+
+/* ---------- pipeline: three rows on one stage scale ---------- */
+.pipe{border-top:1px solid var(--line);padding-top:18px;margin-top:28px!important}
+.pipe-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid);max-width:none}
+.pipe-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 4px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid)}
+.pipe-scale span{border-left:1px solid var(--line);padding-left:8px}
+.pipe-rows{list-style:none;padding:0;margin:0}
+.pipe-rows li{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.pr-name{color:var(--ink);font-size:1rem}
+.pr-name b{font-family:var(--serif);font-weight:800;font-size:1.12rem;margin-right:6px}
+.pr-ind{font-size:.9rem;color:var(--text-mid);margin-top:2px}
+.bar{display:block;position:relative;margin-top:10px;height:30px;width:var(--w);min-width:12rem;border-radius:0 15px 15px 0;background:var(--accent-ink)}
+.bar i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.bar-open{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--accent-ink);min-width:min(100%,20.5rem)}
+.bar-open i{color:var(--accent-ink)}
+
+/* ---------- ruled fact lists ---------- */
+.ruled{list-style:none;padding:0;border-top:1px solid var(--line)}
+.ruled li{display:grid;grid-template-columns:minmax(0,7.4rem) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ruled b{font-family:var(--mono);font-weight:400;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.ruled span{color:var(--text);font-size:.97rem}
+
+/* ---------- source to clinic: the signature chain ---------- */
+.chain-band{color:oklch(0.9 0.012 185.2)}
+.chain-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:end}
+.chain-head .lead{color:oklch(0.88 0.015 185.2);margin:0}
+.chain{margin:clamp(44px,5vw,64px) 0 0;position:relative}
+.chain-body{position:relative}
+.chain-track{position:absolute;left:10%;right:10%;top:44px;height:6px;pointer-events:none}
+.chain-rail{position:absolute;inset:0;border-radius:3px;background:repeating-linear-gradient(to right,var(--accent-3) 0 10px,transparent 10px 16px)}
+.chain-charge{position:absolute;top:50%;left:100%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--accent-2)}
+.motif-run{animation:ch-run 9s var(--ease) infinite}
+@keyframes ch-run{0%{left:0}88%,100%{left:100%}}
+.chain-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.chain-links li{padding:0 14px;text-align:center}
+.link-hex{width:92px;height:92px;margin:0 auto 16px;position:relative}
+.lh{fill:var(--deep);stroke:var(--accent-2);stroke-width:3}
+.motif-link{animation:ch-lit 9s ease-in-out infinite;animation-delay:calc(var(--i) * 1.98s)}
+@keyframes ch-lit{0%,14%,100%{fill:var(--deep)}5%{fill:oklch(0.46 0.125 150.4)}}
+.link-hex text{font-family:var(--mono);font-size:19px;text-anchor:middle;fill:#fff}
+.lk-where{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-3-lt);max-width:none}
+.chain-links h3{color:#fff;margin:6px 0 4px}
+.lk-status{display:inline-block;white-space:nowrap;margin:4px 0 12px;padding:4px 10px;border-radius:999px;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--deep-2);background:var(--accent-2-lt)}
+.chain-links li>p:last-child{font-size:.93rem;line-height:1.55;color:oklch(0.88 0.012 185.2);margin:0 auto;max-width:28ch}
+.chain figcaption{margin-top:clamp(34px,4vw,48px);padding-top:18px;border-top:1px solid var(--line-d);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:center;font-size:.9rem;color:oklch(0.84 0.012 185.2)}
+
+/* ---------- ibogaine: one big figure in the copy ---------- */
+.big-fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-top:3px solid var(--accent-2);border-bottom:1px solid var(--line);max-width:none}
+.big-fig b{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,6vw,5.2rem);line-height:.9;letter-spacing:-.04em;color:var(--ink)}
+.big-fig span{color:var(--text);font-size:.98rem;line-height:1.5}
+
+/* ---------- balance sheet: the sage field carries the figure ---------- */
+.field-sage{background-color:var(--accent-3);color:var(--ink);display:flex;align-items:center}
+.field-sage .half-in{width:100%}
+.field-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.mega{font-family:var(--serif);font-weight:800;font-size:clamp(3.6rem,7.6vw,6.9rem);line-height:.9;letter-spacing:-.045em;color:var(--deep-2)}
+.field-cap{font-size:1.05rem;color:var(--ink);max-width:32ch}
+.field-sage sup.fn a{color:var(--deep-2)}
+.table-scroll{background:var(--card);border-radius:10px}
+table.fin{min-width:460px;font-size:.93rem}
+table.fin caption{font-size:.68rem}
+table.fin th,table.fin td{padding:12px 16px;background:transparent}
+table.fin th[scope=row]{font-weight:500;color:var(--ink)}
+table.fin thead th{font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid)}
+table.fin thead th:not(:first-child){text-align:right}
+.un{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid);font-weight:400}
+.tnote{font-size:.86rem;color:var(--text-mid)}
+
+/* ---------- leadership + news ---------- */
+.people{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.people li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.mono-i{display:grid;place-items:center;width:52px;height:52px;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);background:var(--deep);color:#fff;font-family:var(--serif);font-weight:500;font-size:1rem;letter-spacing:.04em}
+.people p{font-size:.9rem;line-height:1.45;color:var(--text-mid)}
+.people b{display:block;font-family:var(--serif);font-weight:500;font-size:1.06rem;color:var(--ink);margin-bottom:3px}
+.news-half{background-color:var(--tint)}
+.h-news{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.news-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.news-list li{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.news-list time{font-family:var(--mono);font-size:.74rem;color:var(--text-mid);padding-top:4px}
+.news-list a{color:var(--ink);font-weight:500;line-height:1.42;min-height:44px;display:block;font-size:.95rem}
+.news-list a:hover{color:var(--accent-ink);text-decoration:underline}
+
+/* ---------- investors: four actions across the container ---------- */
+.inv-band{color:oklch(0.9 0.012 185.2)}
+.inv-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,4.5vw,52px)}
+.inv-contact{font-size:.95rem;line-height:1.8;color:oklch(0.88 0.012 185.2);margin:0}
+.inv-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-2)}
+.actions{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.act{display:grid;grid-template-rows:auto 1fr auto;gap:10px;height:100%;min-height:168px;padding:22px 22px 20px;border-radius:12px;background:oklch(0.98 0.02 185.2 / .06);box-shadow:inset 0 0 0 1px var(--line-d);color:#fff;transition:background .2s var(--ease),transform .2s var(--ease)}
+.act:hover{background:oklch(0.98 0.02 185.2 / .12);transform:translateY(-2px)}
+.act-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.93 0.025 188.5)}
+.act-t{font-family:var(--serif);font-size:1.32rem;font-weight:500;line-height:1.15}
+.act .arw{font-family:var(--mono);color:var(--accent-2-lt);transition:transform .2s var(--ease)}
+.act:hover .arw{transform:translateX(4px)}
+.act-primary{background:var(--accent-2);color:var(--deep-2);box-shadow:none}
+.act-primary:hover{background:var(--accent-2-lt)}
+.act-primary .act-k{color:var(--deep-2)}
+.act-primary .arw{color:var(--deep-2)}
+
+/* ---------- footer ---------- */
+footer{background:var(--deep-2)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}
+.foot-mark{display:block;width:170px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0}
+.footer-links a{color:#fff}
+.sources-wrap{max-width:900px;margin-bottom:30px}
+.sources-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2-lt);margin-bottom:10px}
+.sources{padding-left:1.5em;font-size:.82rem;line-height:1.55}
+.sources li{margin-bottom:6px}
+.sources a{color:oklch(0.93 0.03 185.2);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- full-bleed photo strips at the photos' native 2.86:1 ---------- */
+.strip-top{padding-top:0}
+.strip-foot{padding-bottom:0}
+.strip{margin:0;position:relative}
+.strip img{width:100%;height:auto;aspect-ratio:1600/560;object-fit:cover}
+.strip figcaption{position:absolute;left:0;bottom:0;padding:9px 22px 10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;color:#fff;background-color:oklch(0.24 0.040 185.2 / .88)}
+.strip-top .duo{margin-top:clamp(56px,7vw,92px)}
+.strip-foot .duo{margin-bottom:clamp(56px,7vw,92px)}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,76px);align-items:start}
+.duo-a>*+*{margin-top:20px}
+.duo .pipe{margin-top:0!important}
+.duo-b{align-items:center}
+.split-57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.split-57 .people{grid-template-columns:minmax(0,1fr);gap:10px}
+.split-57 .people li{padding:14px 16px}
+@media (min-width:901px){.strip-top .duo{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.strip-top{padding-bottom:clamp(56px,6vw,80px)}.split-57>.half>.half-in{padding-top:clamp(52px,5vw,68px);padding-bottom:clamp(52px,5vw,68px)}}
+.nav-tick{color:oklch(0.86 0.02 185.2);border-color:var(--line-d)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split>.half{order:2}
+  .split>.half.photo,.split>.half.field-sage{order:1}
+  .split>.half>.half-in,.split>.half:first-child>.half-in,.split>.half:last-child>.half-in{padding:52px 22px}
+  .half.photo{min-height:0;aspect-ratio:3/2}
+  #ibogaine .half.photo{aspect-ratio:4/3}
+  .hero .hero-copy{order:1}
+  .hero .hero-art{order:2;min-height:0;padding:8px 22px 76px}
+  .motif-toggle-d{right:22px;bottom:20px}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs>div,.proofs>div+div{padding:14px 0;border-left:0;border-top:1px solid var(--line-d);display:grid;grid-template-columns:8.8rem minmax(0,1fr);gap:12px;align-items:baseline}
+  .proofs dt{font-size:1.75rem}
+  .pipe-scale{font-size:.6rem;letter-spacing:.02em}
+  .pipe-scale span{padding-left:5px}
+  .bar-open{width:max-content;max-width:100%;min-width:0;padding-right:16px}
+  .bar-open i{position:static;display:block;line-height:27px;padding-left:12px;transform:none}
+  .proofs>div:first-child{border-top:0}
+  .proofs dd{margin:0}
+  .chain-head,.inv-head,.duo,.split-57{grid-template-columns:minmax(0,1fr)}
+  .strip img{aspect-ratio:16/9}
+  .chain-track{left:44px;right:auto;top:46px;bottom:46px;width:6px;height:auto}
+  .chain-rail{background:repeating-linear-gradient(to bottom,var(--accent-3) 0 10px,transparent 10px 16px)}
+  .chain-charge{left:50%;top:100%}
+  .motif-run{animation-name:ch-run-v}
+  .chain-links{grid-template-columns:minmax(0,1fr);gap:30px}
+  .chain-links li{text-align:left;padding:0 0 0 112px;position:relative;min-height:92px}
+  .link-hex{position:absolute;left:0;top:0;margin:0}
+  .chain-links li>p:last-child{margin:0;max-width:none}
+  .chain figcaption{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .actions{grid-template-columns:minmax(0,1fr)}
+  .act{min-height:0}
+  .ruled li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .news-list li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .big-fig{grid-template-columns:minmax(0,1fr);gap:8px}
+  .nav-links{background:var(--deep-2)}
+}
+@keyframes ch-run-v{0%{top:0}88%,100%{top:100%}}
+@media print{
+  .hero,.hero *,.field-sage,.field-sage *,.news-half{background:#fff!important;color:#111!important}
+  .motif-toggle,.chain-charge,.hx-charge{display:none}
+}
+.fn-note{margin-top:18px;font-size:.82rem;line-height:1.5;color:oklch(0.80 0.015 185.2);max-width:72ch}
+.fn-note .fn a{color:var(--accent-2)}
+/* mc:surface */
+/* ===== Psyence BioMed surface system: the bond sheet. Derived from the PBM mark, whose hexagons meet at
+   60 and 120 degrees: every band is ruled on those two bond angles, polarity-flipped per stock (printed dark
+   on white, BLIND WHITE on tint, negative on dark). Light stock: washes FIRST (on top), ruling LAST (under). ===== */
+
+/* white stock: tint head wash over printed dark bond ruling, alpha .035 (under every glyph: measured
+   text-mid on paper 6.03 bare; the ruling covers < 4% of pixels at that alpha) */
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 185.2 / 0) 240px),
+  repeating-linear-gradient(60deg,transparent 0 33px,oklch(0.30 0.010 185.2 / .035) 33px 34px),
+  repeating-linear-gradient(120deg,transparent 0 33px,oklch(0.30 0.010 185.2 / .035) 33px 34px)}
+
+/* tinted stock: BLIND WHITE bond ruling (raises text contrast), a white register at the head */
+.sec-tint,.news-half{background-color:var(--tint);background-image:
+  linear-gradient(to right,var(--blind-k),var(--blind-k)),
+  repeating-linear-gradient(60deg,transparent 0 33px,var(--blind) 33px 34px),
+  repeating-linear-gradient(120deg,transparent 0 33px,var(--blind) 33px 34px);
+  background-size:100% 2px,auto,auto;
+  background-position:0 11px,0 0,0 0;
+  background-repeat:no-repeat,repeat,repeat}
+
+/* dark bands: negative bond ruling, a green-teal field rising from the seam, trim hairlines 11px inside
+   each edge (unreachable by glyphs: .wrap and .half-in keep text >= 22px in) */
+.sec-dark{background-color:var(--deep);background-image:
+  linear-gradient(to right,oklch(1 0 0 / .09),oklch(1 0 0 / .09)),
+  linear-gradient(to right,oklch(1 0 0 / .09),oklch(1 0 0 / .09)),
+  radial-gradient(60% 70% at 100% 100%,oklch(0.724 0.127 150.4 / .12),transparent 70%),
+  repeating-linear-gradient(60deg,transparent 0 33px,var(--sheet-neg) 33px 34px),
+  repeating-linear-gradient(120deg,transparent 0 33px,var(--sheet-neg) 33px 34px);
+  background-size:1px 100%,1px 100%,auto,auto,auto;
+  background-position:11px 0,calc(100% - 11px) 0,0 0,0 0,0 0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat}
+
+/* hero art half: two very-low-alpha brand fields under the motif (no text sits on them) */
+.hero-art{background-image:
+  radial-gradient(55% 50% at 30% 30%,oklch(0.703 0.031 188.5 / .16),transparent 72%),
+  radial-gradient(50% 45% at 75% 75%,oklch(0.724 0.127 150.4 / .14),transparent 70%)}
+
+/* sage field: blind white bond ruling at the foot only (ink text above: contrast rises, never falls) */
+.field-sage{background-image:
+  linear-gradient(to top,oklch(1 0 0 / .14),transparent 45%),
+  repeating-linear-gradient(60deg,transparent 0 33px,oklch(1 0 0 / .10) 33px 34px)}
+
+.table-scroll{background:var(--card)}
+@media print{
+  .sec-white,.sec-tint,.sec-dark,.hero-art,.field-sage,.news-half{background-image:none}
+  .sec-dark{background:#fff!important;color:#111!important}
+  .sec-dark *{color:#111!important}
+}
+@media (forced-colors:active){
+  /* background-image is dropped here; the flat background-color of each band remains */
+  .sec-white,.sec-tint,.sec-dark,.hero-art,.field-sage,.news-half{background-image:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Psyence Biomedical Ltd. Official investor relations: <a href="https://psyencebiomed.com/investors/" target="_blank" rel="noopener">psyencebiomed.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo-white.png" alt="Psyence BioMed" width="158" height="40"></span><span class="nav-tick">Nasdaq: PBM</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#npx5">NPX-5 trial</a></li>
+        <li><a href="#source">Ibogaine</a></li>
+        <li><a href="#balance">Financials</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001985062&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026086123/ea030057901ex99-1.htm" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero split sec-dark" aria-labelledby="hero-h">
+  <div class="half hero-copy">
+    <div class="half-in">
+      <p class="eyebrow reveal">Nasdaq: PBM &middot; Nature-derived neuroplastogens</p>
+      <h1 id="hero-h" class="reveal" style="--d:.06s"><span class="hv">Nature-derived</span> <span class="hl">psychedelic medicine,</span> <span class="hv">from source to clinic.</span></h1>
+      <p class="lead reveal" style="--d:.12s">Psyence BioMed is running a Phase 2b trial of NPX-5, its nature-derived psilocybin candidate, at five sites in Australia, and is building a regulated U.S. ibogaine program in Texas, from licensed supply to DEA-registered manufacture.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="hero-ctas reveal" style="--d:.18s">
+        <a class="btn btn-primary btn-on-dark" href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026086123/ea030057901ex99-1.htm" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://psyencebiomed.com/investors/financials/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Financial Results</a>
+      </div>
+      <dl class="proofs">
+        <div><dt>5</dt><dd>Australian sites recruiting and dosing in the NPX-5 Phase 2b trial<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+        <div><dt>43.37%</dt><dd>ownership of PsyLabs, the licensed producer of its psilocybin and ibogaine<sup class="fn"><a href="#fn-4" id="fr-4">4</a> <a href="#fn-3">3</a></sup></dd></div>
+        <div><dt>US$21.1M</dt><dd>cash at Sep 30, 2026 (unaudited), with no debt<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="half hero-art" id="hero-motif">
+    <svg class="hero-svg" viewBox="0 0 600 560" role="img" aria-labelledby="hm-t" focusable="false">
+<title id="hm-t">The Psyence BioMed mark redrawn as its structure: Psyence BioMed bonded to PsyLabs, the licensed source of its psilocybin and ibogaine, and to TIRC, its Texas ibogaine subsidiary</title>
+<g class="motif-drift" aria-hidden="true"><path class="hx-lattice" d="M-39.8 -113.0 L-1.7 -91.0 L-1.7 -47.0 L-39.8 -25.0 L-77.9 -47.0 L-77.9 -91.0 Z M39.8 -113.0 L77.9 -91.0 L77.9 -47.0 L39.8 -25.0 L1.7 -47.0 L1.7 -91.0 Z M119.5 -113.0 L157.6 -91.0 L157.6 -47.0 L119.5 -25.0 L81.4 -47.0 L81.4 -91.0 Z M199.2 -113.0 L237.3 -91.0 L237.3 -47.0 L199.2 -25.0 L161.1 -47.0 L161.1 -91.0 Z M278.9 -113.0 L317.0 -91.0 L317.0 -47.0 L278.9 -25.0 L240.7 -47.0 L240.7 -91.0 Z M358.5 -113.0 L396.6 -91.0 L396.6 -47.0 L358.5 -25.0 L320.4 -47.0 L320.4 -91.0 Z M438.2 -113.0 L476.3 -91.0 L476.3 -47.0 L438.2 -25.0 L400.1 -47.0 L400.1 -91.0 Z M517.9 -113.0 L556.0 -91.0 L556.0 -47.0 L517.9 -25.0 L479.8 -47.0 L479.8 -91.0 Z M597.5 -113.0 L635.6 -91.0 L635.6 -47.0 L597.5 -25.0 L559.4 -47.0 L559.4 -91.0 Z M677.2 -113.0 L715.3 -91.0 L715.3 -47.0 L677.2 -25.0 L639.1 -47.0 L639.1 -91.0 Z M-79.7 -44.0 L-41.6 -22.0 L-41.6 22.0 L-79.7 44.0 L-117.8 22.0 L-117.8 -22.0 Z M0.0 -44.0 L38.1 -22.0 L38.1 22.0 L0.0 44.0 L-38.1 22.0 L-38.1 -22.0 Z M79.7 -44.0 L117.8 -22.0 L117.8 22.0 L79.7 44.0 L41.6 22.0 L41.6 -22.0 Z M159.3 -44.0 L197.4 -22.0 L197.4 22.0 L159.3 44.0 L121.2 22.0 L121.2 -22.0 Z M239.0 -44.0 L277.1 -22.0 L277.1 22.0 L239.0 44.0 L200.9 22.0 L200.9 -22.0 Z M318.7 -44.0 L356.8 -22.0 L356.8 22.0 L318.7 44.0 L280.6 22.0 L280.6 -22.0 Z M398.4 -44.0 L436.5 -22.0 L436.5 22.0 L398.4 44.0 L360.3 22.0 L360.3 -22.0 Z M478.0 -44.0 L516.1 -22.0 L516.1 22.0 L478.0 44.0 L439.9 22.0 L439.9 -22.0 Z M557.7 -44.0 L595.8 -22.0 L595.8 22.0 L557.7 44.0 L519.6 22.0 L519.6 -22.0 Z M637.4 -44.0 L675.5 -22.0 L675.5 22.0 L637.4 44.0 L599.3 22.0 L599.3 -22.0 Z M-39.8 25.0 L-1.7 47.0 L-1.7 91.0 L-39.8 113.0 L-77.9 91.0 L-77.9 47.0 Z M39.8 25.0 L77.9 47.0 L77.9 91.0 L39.8 113.0 L1.7 91.0 L1.7 47.0 Z M119.5 25.0 L157.6 47.0 L157.6 91.0 L119.5 113.0 L81.4 91.0 L81.4 47.0 Z M199.2 25.0 L237.3 47.0 L237.3 91.0 L199.2 113.0 L161.1 91.0 L161.1 47.0 Z M278.9 25.0 L317.0 47.0 L317.0 91.0 L278.9 113.0 L240.7 91.0 L240.7 47.0 Z M358.5 25.0 L396.6 47.0 L396.6 91.0 L358.5 113.0 L320.4 91.0 L320.4 47.0 Z M438.2 25.0 L476.3 47.0 L476.3 91.0 L438.2 113.0 L400.1 91.0 L400.1 47.0 Z M517.9 25.0 L556.0 47.0 L556.0 91.0 L517.9 113.0 L479.8 91.0 L479.8 47.0 Z M597.5 25.0 L635.6 47.0 L635.6 91.0 L597.5 113.0 L559.4 91.0 L559.4 47.0 Z M677.2 25.0 L715.3 47.0 L715.3 91.0 L677.2 113.0 L639.1 91.0 L639.1 47.0 Z M-79.7 94.0 L-41.6 116.0 L-41.6 160.0 L-79.7 182.0 L-117.8 160.0 L-117.8 116.0 Z M0.0 94.0 L38.1 116.0 L38.1 160.0 L0.0 182.0 L-38.1 160.0 L-38.1 116.0 Z M79.7 94.0 L117.8 116.0 L117.8 160.0 L79.7 182.0 L41.6 160.0 L41.6 116.0 Z M159.3 94.0 L197.4 116.0 L197.4 160.0 L159.3 182.0 L121.2 160.0 L121.2 116.0 Z M239.0 94.0 L277.1 116.0 L277.1 160.0 L239.0 182.0 L200.9 160.0 L200.9 116.0 Z M318.7 94.0 L356.8 116.0 L356.8 160.0 L318.7 182.0 L280.6 160.0 L280.6 116.0 Z M398.4 94.0 L436.5 116.0 L436.5 160.0 L398.4 182.0 L360.3 160.0 L360.3 116.0 Z M478.0 94.0 L516.1 116.0 L516.1 160.0 L478.0 182.0 L439.9 160.0 L439.9 116.0 Z M557.7 94.0 L595.8 116.0 L595.8 160.0 L557.7 182.0 L519.6 160.0 L519.6 116.0 Z M637.4 94.0 L675.5 116.0 L675.5 160.0 L637.4 182.0 L599.3 160.0 L599.3 116.0 Z M-39.8 163.0 L-1.7 185.0 L-1.7 229.0 L-39.8 251.0 L-77.9 229.0 L-77.9 185.0 Z M39.8 163.0 L77.9 185.0 L77.9 229.0 L39.8 251.0 L1.7 229.0 L1.7 185.0 Z M119.5 163.0 L157.6 185.0 L157.6 229.0 L119.5 251.0 L81.4 229.0 L81.4 185.0 Z M199.2 163.0 L237.3 185.0 L237.3 229.0 L199.2 251.0 L161.1 229.0 L161.1 185.0 Z M278.9 163.0 L317.0 185.0 L317.0 229.0 L278.9 251.0 L240.7 229.0 L240.7 185.0 Z M358.5 163.0 L396.6 185.0 L396.6 229.0 L358.5 251.0 L320.4 229.0 L320.4 185.0 Z M438.2 163.0 L476.3 185.0 L476.3 229.0 L438.2 251.0 L400.1 229.0 L400.1 185.0 Z M517.9 163.0 L556.0 185.0 L556.0 229.0 L517.9 251.0 L479.8 229.0 L479.8 185.0 Z M597.5 163.0 L635.6 185.0 L635.6 229.0 L597.5 251.0 L559.4 229.0 L559.4 185.0 Z M677.2 163.0 L715.3 185.0 L715.3 229.0 L677.2 251.0 L639.1 229.0 L639.1 185.0 Z M-79.7 232.0 L-41.6 254.0 L-41.6 298.0 L-79.7 320.0 L-117.8 298.0 L-117.8 254.0 Z M0.0 232.0 L38.1 254.0 L38.1 298.0 L0.0 320.0 L-38.1 298.0 L-38.1 254.0 Z M79.7 232.0 L117.8 254.0 L117.8 298.0 L79.7 320.0 L41.6 298.0 L41.6 254.0 Z M159.3 232.0 L197.4 254.0 L197.4 298.0 L159.3 320.0 L121.2 298.0 L121.2 254.0 Z M239.0 232.0 L277.1 254.0 L277.1 298.0 L239.0 320.0 L200.9 298.0 L200.9 254.0 Z M318.7 232.0 L356.8 254.0 L356.8 298.0 L318.7 320.0 L280.6 298.0 L280.6 254.0 Z M398.4 232.0 L436.5 254.0 L436.5 298.0 L398.4 320.0 L360.3 298.0 L360.3 254.0 Z M478.0 232.0 L516.1 254.0 L516.1 298.0 L478.0 320.0 L439.9 298.0 L439.9 254.0 Z M557.7 232.0 L595.8 254.0 L595.8 298.0 L557.7 320.0 L519.6 298.0 L519.6 254.0 Z M637.4 232.0 L675.5 254.0 L675.5 298.0 L637.4 320.0 L599.3 298.0 L599.3 254.0 Z M-39.8 301.0 L-1.7 323.0 L-1.7 367.0 L-39.8 389.0 L-77.9 367.0 L-77.9 323.0 Z M39.8 301.0 L77.9 323.0 L77.9 367.0 L39.8 389.0 L1.7 367.0 L1.7 323.0 Z M119.5 301.0 L157.6 323.0 L157.6 367.0 L119.5 389.0 L81.4 367.0 L81.4 323.0 Z M199.2 301.0 L237.3 323.0 L237.3 367.0 L199.2 389.0 L161.1 367.0 L161.1 323.0 Z M278.9 301.0 L317.0 323.0 L317.0 367.0 L278.9 389.0 L240.7 367.0 L240.7 323.0 Z M358.5 301.0 L396.6 323.0 L396.6 367.0 L358.5 389.0 L320.4 367.0 L320.4 323.0 Z M438.2 301.0 L476.3 323.0 L476.3 367.0 L438.2 389.0 L400.1 367.0 L400.1 323.0 Z M517.9 301.0 L556.0 323.0 L556.0 367.0 L517.9 389.0 L479.8 367.0 L479.8 323.0 Z M597.5 301.0 L635.6 323.0 L635.6 367.0 L597.5 389.0 L559.4 367.0 L559.4 323.0 Z M677.2 301.0 L715.3 323.0 L715.3 367.0 L677.2 389.0 L639.1 367.0 L639.1 323.0 Z M-79.7 370.0 L-41.6 392.0 L-41.6 436.0 L-79.7 458.0 L-117.8 436.0 L-117.8 392.0 Z M0.0 370.0 L38.1 392.0 L38.1 436.0 L0.0 458.0 L-38.1 436.0 L-38.1 392.0 Z M79.7 370.0 L117.8 392.0 L117.8 436.0 L79.7 458.0 L41.6 436.0 L41.6 392.0 Z M159.3 370.0 L197.4 392.0 L197.4 436.0 L159.3 458.0 L121.2 436.0 L121.2 392.0 Z M239.0 370.0 L277.1 392.0 L277.1 436.0 L239.0 458.0 L200.9 436.0 L200.9 392.0 Z M318.7 370.0 L356.8 392.0 L356.8 436.0 L318.7 458.0 L280.6 436.0 L280.6 392.0 Z M398.4 370.0 L436.5 392.0 L436.5 436.0 L398.4 458.0 L360.3 436.0 L360.3 392.0 Z M478.0 370.0 L516.1 392.0 L516.1 436.0 L478.0 458.0 L439.9 436.0 L439.9 392.0 Z M557.7 370.0 L595.8 392.0 L595.8 436.0 L557.7 458.0 L519.6 436.0 L519.6 392.0 Z M637.4 370.0 L675.5 392.0 L675.5 436.0 L637.4 458.0 L599.3 436.0 L599.3 392.0 Z M-39.8 439.0 L-1.7 461.0 L-1.7 505.0 L-39.8 527.0 L-77.9 505.0 L-77.9 461.0 Z M39.8 439.0 L77.9 461.0 L77.9 505.0 L39.8 527.0 L1.7 505.0 L1.7 461.0 Z M119.5 439.0 L157.6 461.0 L157.6 505.0 L119.5 527.0 L81.4 505.0 L81.4 461.0 Z M199.2 439.0 L237.3 461.0 L237.3 505.0 L199.2 527.0 L161.1 505.0 L161.1 461.0 Z M278.9 439.0 L317.0 461.0 L317.0 505.0 L278.9 527.0 L240.7 505.0 L240.7 461.0 Z M358.5 439.0 L396.6 461.0 L396.6 505.0 L358.5 527.0 L320.4 505.0 L320.4 461.0 Z M438.2 439.0 L476.3 461.0 L476.3 505.0 L438.2 527.0 L400.1 505.0 L400.1 461.0 Z M517.9 439.0 L556.0 461.0 L556.0 505.0 L517.9 527.0 L479.8 505.0 L479.8 461.0 Z M597.5 439.0 L635.6 461.0 L635.6 505.0 L597.5 527.0 L559.4 505.0 L559.4 461.0 Z M677.2 439.0 L715.3 461.0 L715.3 505.0 L677.2 527.0 L639.1 505.0 L639.1 461.0 Z"/></g>
+<path class="hx-bond" d="M189.8 237.0 L199.4 253.6 M318.9 322.6 L338.0 322.6 M70.3 122.0 L24.3 95.0 M150.0 76.0 L150.0 26.0 M239.2 414.6 L239.2 466.6 M497.4 276.6 L543.4 249.6 M497.4 368.6 L543.4 395.6"/>
+<path class="hx hx-side" d="M150.0 76.0 L229.7 122.0 L229.7 214.0 L150.0 260.0 L70.3 214.0 L70.3 122.0 Z"/>
+<path class="hx hx-core" d="M239.2 230.6 L318.9 276.6 L318.9 368.6 L239.2 414.6 L159.6 368.6 L159.6 276.6 Z"/>
+<path class="hx hx-side" d="M417.7 230.6 L497.4 276.6 L497.4 368.6 L417.7 414.6 L338.0 368.6 L338.0 276.6 Z"/>
+<circle class="hx-node motif-node" style="--i:0" cx="24.3" cy="95.0" r="7"/><circle class="hx-node motif-node" style="--i:1" cx="150.0" cy="26.0" r="7"/><circle class="hx-node motif-node" style="--i:2" cx="239.2" cy="466.6" r="7"/><circle class="hx-node motif-node" style="--i:3" cx="543.4" cy="249.6" r="7"/><circle class="hx-node motif-node" style="--i:4" cx="543.4" cy="395.6" r="7"/>
+<text class="hx-l" x="150" y="164">PsyLabs</text><text class="hx-s" x="150" y="192">source</text>
+<text class="hx-c" x="239" y="335">PBM</text>
+<text class="hx-l" x="418" y="319">TIRC</text><text class="hx-s" x="418" y="347">Texas</text>
+<circle class="hx-charge motif-charge" r="9" cx="0" cy="0" style="--ax:150.0px;--ay:168.0px;--bx:239.2px;--by:322.6px;--cx:417.7px;--cy:322.6px"/>
+</svg>
+    <button class="motif-toggle motif-toggle-d" type="button" data-motif-toggle aria-pressed="false">Pause animation</button>
+  </div>
+</section>
+
+<section id="programs" class="sec-white strip-band strip-top" aria-labelledby="pg-h">
+  <figure class="strip">
+    <img src="img/capsules.jpg" width="1600" height="560" alt="Capsules on a pale surface, in the sage duotone the company uses across its website" loading="lazy">
+    <figcaption>Photo: psyencebiomed.com</figcaption>
+  </figure>
+  <div class="wrap duo">
+    <div class="duo-a">
+      <p class="eyebrow reveal">Two nature-derived programs</p>
+      <h2 id="pg-h" class="reveal">Psilocybin in the clinic. Ibogaine on the way to it.</h2>
+      <p class="reveal">Psyence BioMed develops non-synthetic psilocybin and ibogaine medicines for unmet mental health needs, with an evidence-based approach aimed at FDA approval.<sup class="fn"><a href="#fn-1">1</a></sup> Both compounds come from PsyLabs, which grows, extracts and purifies them in a GMP-compliant facility; the company describes the result as an integrated platform that connects clinical development, manufacturing and commercialization.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
+    </div>
+    <div class="pipe reveal" data-viz role="figure" aria-labelledby="pipe-cap">
+        <p class="pipe-cap" id="pipe-cap">Development portfolio, per the company&rsquo;s August 2026 presentation and December 2026 update<sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <div class="pipe-scale" aria-hidden="true"><span>Preclinical</span><span>Phase 1</span><span>Phase 2</span><span>Phase 3</span></div>
+        <ol class="pipe-rows">
+          <li><p class="pr-name"><b>NPX-5</b> nature-derived psilocybin</p><p class="pr-ind">Adjustment disorder in patients with cancer, palliative care</p><span class="bar" style="--w:68%"><i>Phase 2b, dosing</i></span></li>
+          <li><p class="pr-name"><b>Ibogaine</b> via TIRC</p><p class="pr-ind">Opioid Use Disorder, after a safety stage</p><span class="bar bar-open" style="--w:25%"><i>IND for a Phase 1/2 study under assessment</i></span></li>
+          <li><p class="pr-name"><b>Psilocybin</b></p><p class="pr-ind">Alcohol Use Disorder</p><span class="bar bar-open" style="--w:25%"><i>In development</i></span></li>
+        </ol>
+      </div>
+  </div>
+</section>
+
+<section id="npx5" class="sec-tint strip-band strip-foot" aria-labelledby="np-h">
+  <div class="wrap duo duo-b">
+    <div class="duo-a">
+      <p class="eyebrow reveal">NPX-5 &middot; Phase 2b &middot; Australia</p>
+      <h2 id="np-h" class="reveal">A randomized, double-blind psilocybin trial in palliative oncology.</h2>
+      <p class="reveal">The trial treats adjustment disorder in patients with a cancer diagnosis in a palliative care setting. It has grown from a single site at initiation to five, all active, recruiting and dosing, with topline results anticipated in 2027.<sup class="fn"><a href="#fn-1">1</a></sup> The World Health Organization counts 56.8 million people who need palliative care, of whom about 14% receive it, as cited in the company&rsquo;s presentation.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+    <ul class="ruled reveal">
+        <li><b>Design</b><span>87 patients across three dose arms, 1&nbsp;mg, 10&nbsp;mg and 25&nbsp;mg of NPX-5, with psychotherapy.<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><b>Endpoint</b><span>Change in anxiety symptoms (HAM-A) at week 10; depression and adjustment-disorder measures are secondary.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><b>Sites</b><span>Empax Centre (Perth), Mind Medicine Australia Clinic and Paratus Clinical Research (Melbourne), Ramsay Health Care and NeuroCentrix.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></span></li>
+        <li><b>Milestones</b><span>First patient dosed with NPX-5, announced April 23, 2026<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup>; FDA pre-IND feedback received<sup class="fn"><a href="#fn-3">3</a></sup>; registered as NCT07072728, run by CRO Southern Star Research.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>Rebate</b><span>Australia&rsquo;s 48.5% R&amp;D tax incentive returned about US$710,000 in cash on November 10, 2026.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      </ul>
+  </div>
+  <figure class="strip">
+    <img src="img/lab-dish.jpg" width="1600" height="560" alt="Forceps placing plant material on a laboratory weighing dish" loading="lazy">
+    <figcaption>Photo: psyencebiomed.com</figcaption>
+  </figure>
+</section>
+
+<section id="source" class="sec-dark chain-band" aria-labelledby="sc-h">
+  <div class="wrap">
+    <div class="chain-head">
+      <div class="reveal">
+        <p class="eyebrow">The U.S. ibogaine program</p>
+        <h2 id="sc-h">One traceable line, from source to clinic.</h2>
+      </div>
+      <p class="lead reveal" style="--d:.08s">Since September 2026, Psyence BioMed&rsquo;s wholly-owned Texas subsidiary, Texas Ibogaine Research Corporation (TIRC), has put in place the principal building blocks of a regulated U.S. ibogaine program.<sup class="fn"><a href="#fn-1">1</a></sup> Each link below is one of them, with its status as filed.</p>
+    </div>
+    <figure id="chain" class="chain reveal" aria-labelledby="chain-cap">
+      <div class="chain-body">
+      <div class="chain-track" aria-hidden="true"><span class="chain-rail"></span><span class="chain-charge motif-run"></span></div>
+      <ol class="chain-links">
+        <li><svg class="link-hex" viewBox="0 0 92 92" aria-hidden="true" focusable="false"><path class="lh motif-link" style="--i:0" d="M46.0 6.0 L80.6 26.0 L80.6 66.0 L46.0 86.0 L11.4 66.0 L11.4 26.0 Z"/><text x="46" y="54">01</text></svg><p class="lk-where">Source</p><h3>PsyLabs</h3><p class="lk-status">Licensed &middot; 43.37% owned</p><p>Licensed to cultivate, extract and export ibogaine, from an ISO 22000 and GMP-compliant facility; its regulatory readiness pack is complete.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup><sup class="fn"><a href="#fn-4">4</a></sup></p></li>
+        <li><svg class="link-hex" viewBox="0 0 92 92" aria-hidden="true" focusable="false"><path class="lh motif-link" style="--i:1" d="M46.0 6.0 L80.6 26.0 L80.6 66.0 L46.0 86.0 L11.4 66.0 L11.4 26.0 Z"/><text x="46" y="54">02</text></svg><p class="lk-where">Rights</p><h3>Exclusive U.S. license</h3><p class="lk-status">Binding terms &middot; Sep 2026</p><p>TIRC holds binding terms for exclusive U.S. license, supply and distribution rights to PsyLabs&rsquo; pharmaceutical-grade ibogaine.<sup class="fn"><a href="#fn-6">6</a></sup></p></li>
+        <li><svg class="link-hex" viewBox="0 0 92 92" aria-hidden="true" focusable="false"><path class="lh motif-link" style="--i:2" d="M46.0 6.0 L80.6 26.0 L80.6 66.0 L46.0 86.0 L11.4 66.0 L11.4 26.0 Z"/><text x="46" y="54">03</text></svg><p class="lk-where">Import</p><h3>DEA permits</h3><p class="lk-status">Permits issued</p><p>The DEA has issued import permits for a first consignment of PsyLabs&rsquo; ibogaine to the Texas manufacturer.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><svg class="link-hex" viewBox="0 0 92 92" aria-hidden="true" focusable="false"><path class="lh motif-link" style="--i:3" d="M46.0 6.0 L80.6 26.0 L80.6 66.0 L46.0 86.0 L11.4 66.0 L11.4 26.0 Z"/><text x="46" y="54">04</text></svg><p class="lk-where">Manufacture</p><h3>Benuvia, Round Rock</h3><p class="lk-status">Signed &middot; Oct 2026</p><p>Exclusive cGMP manufacturing services agreement with an 83,000-square-foot DEA-registered facility that holds a 2026 ibogaine procurement quota.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><svg class="link-hex" viewBox="0 0 92 92" aria-hidden="true" focusable="false"><path class="lh motif-link" style="--i:4" d="M46.0 6.0 L80.6 26.0 L80.6 66.0 L46.0 86.0 L11.4 66.0 L11.4 26.0 Z"/><text x="46" y="54">05</text></svg><p class="lk-where">Clinic</p><h3>Phase 1/2 IND</h3><p class="lk-status">Under assessment</p><p>With regulatory partner MMS Holdings Inc., TIRC is assessing an IND for a study of cardiac and general safety first, then Opioid Use Disorder.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      </ol>
+      </div>
+      <figcaption id="chain-cap"><span>The five hexagons extend the three in the Psyence BioMed mark. PsyLabs is a related party and a significant shareholder of Psyence BioMed; the investment, share exchange and term sheet were approved under the company&rsquo;s related-party policies.<sup class="fn"><a href="#fn-1">1</a></sup></span> <button class="motif-toggle" type="button" data-chain-toggle aria-pressed="false">Pause animation</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ibogaine" class="split sec-white" aria-labelledby="ib-h">
+  <figure class="half photo">
+    <img src="img/iboga-bark.jpg" width="560" height="630" alt="Dried iboga root bark in a glass dish beside green leaves" loading="lazy">
+    <figcaption>Iboga bark. Photo: psyencebiomed.com</figcaption>
+  </figure>
+  <div class="half">
+    <div class="half-in">
+      <p class="eyebrow reveal">Why ibogaine, why Texas</p>
+      <h2 id="ib-h" class="reveal">Building U.S. supply for a compound with a large unmet need.</h2>
+      <p class="big-fig reveal"><b>4.8M</b><span>people in the United States affected by Opioid Use Disorder in 2024, according to the National Survey on Drug Use and Health, as cited by the company.<sup class="fn"><a href="#fn-1">1</a></sup></span></p>
+      <p class="reveal">Psyence BioMed believes that licensed cultivation and extraction at source, exclusive U.S. rights held in Texas and DEA-registered cGMP manufacture in the United States, within one aligned structure, is what a regulated U.S. ibogaine program will require.<sup class="fn"><a href="#fn-1">1</a></sup> Its PsyLabs material is sourced from <i>Tabernanthe iboga</i> under Good Agricultural and Collection Practice and released to pharmaceutical specification.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <ul class="ruled reveal">
+        <li><b>Texas</b><span>The company sees Texas as an important state for publicly supported ibogaine research, and TIRC as a U.S. developer may be positioned to pursue domestic funding and grants.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>Policy</b><span>A U.S. Executive Order of April 18, 2026 to accelerate research into psychedelic therapies, including ibogaine, is cited in the company&rsquo;s presentation.<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><b>Capacity</b><span>Benuvia reports holding about half of the U.S. aggregate production quota for ibogaine.<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="balance" class="split flip sec-tint" aria-labelledby="bs-h">
+  <div class="half">
+    <div class="half-in">
+      <p class="eyebrow reveal">Balance sheet</p>
+      <h2 id="bs-h" class="reveal">One class of common shares, no debt.</h2>
+      <p class="reveal">Cash and cash equivalents rose to US$21.07M at September 30, 2026, from US$7.44M at March 31, 2026, including US$16.9M from share sales under the company&rsquo;s equity line in the six months. Total liabilities were US$0.72M.<sup class="fn"><a href="#fn-2">2</a></sup> The company funded its PsyLabs investment from existing cash and believes it is funded to advance its current programs, including a Phase 3-ready IND for psilocybin and initial cGMP ibogaine supply.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <div class="table-scroll reveal">
+        <table class="fin">
+          <caption>As reported, US dollars, newest first</caption>
+          <thead><tr><th scope="col">Period</th><th scope="col">Cash at period end</th><th scope="col">Net loss for the period</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Six months to Sep 30, 2026 <span class="un">unaudited</span></th><td class="num">$21.07M</td><td class="num">($1.94M)</td></tr>
+            <tr><th scope="row">Year to Mar 31, 2026 <span class="un">audited</span></th><td class="num">$7.44M</td><td class="num">($6.94M)</td></tr>
+            <tr><th scope="row">Six months to Sep 30, 2025 <span class="un">unaudited</span></th><td class="num">$7.15M</td><td class="num">($1.99M)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote reveal">Sources: interim statements for the six months ended September 30, 2026 and 2025<sup class="fn"><a href="#fn-2">2</a></sup>; Form 20-F for the year ended March 31, 2026.<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup> Common shares outstanding were 3,816,548 at September 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup>; 1,497,500 more were issued to PsyLabs in the share exchange that closed October 1, 2026.<sup class="fn"><a href="#fn-7">7</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+  <div class="half field-sage">
+    <div class="half-in fig-in reveal">
+      <p class="field-label">Cash and cash equivalents, Sep 30, 2026</p>
+      <p class="mega">US$21.1M</p>
+      <p class="field-cap">unaudited, before the Australian R&amp;D rebate of about US$710,000 received November 10, 2026<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="split split-57 sec-white" aria-labelledby="tm-h">
+  <div class="half">
+    <div class="half-in">
+      <p class="eyebrow reveal">Leadership</p>
+      <h2 id="tm-h" class="reveal">A physician-led team, headed by an entrepreneur.</h2>
+      <ul class="people reveal">
+        <li><span class="mono-i" aria-hidden="true">JA</span><p><b>Jody Aufrichtig</b>Chief Executive Officer of Psyence BioMed and of TIRC<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><span class="mono-i" aria-hidden="true">NM</span><p><b>Dr. Neil Maresky</b>Global Head of Clinical Development, a physician<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></p></li>
+        <li><span class="mono-i" aria-hidden="true">WC</span><p><b>Warwick Corden-Lloyd</b>Chief Financial Officer<sup class="fn"><a href="#fn-7">7</a></sup></p></li>
+        <li><span class="mono-i" aria-hidden="true">JT</span><p><b>Dr. John Thorne</b>Project Lead, Texas Ibogaine Research Corporation<sup class="fn"><a href="#fn-7">7</a></sup></p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="half news-half">
+    <div class="half-in">
+      <p class="eyebrow reveal">Recent news</p>
+      <h2 class="h-news reveal">Ibogaine milestones since September.</h2>
+      <ol class="news-list reveal">
+        <li><time datetime="2026-12-01">Dec 1, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026125176/ea031339101ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Provides Corporate Update on U.S. Ibogaine Program and Australian Trial</a></li>
+        <li><time datetime="2026-10-21">Oct 21, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026111174/ea030919001ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Completes PsyLabs Investment as Ibogaine Milestones Are Met</a></li>
+        <li><time datetime="2026-10-05">Oct 5, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026106630/ea030759201ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Partners with DEA-Registered Benuvia Operations to Establish U.S. Manufacture of Pharmaceutical-Grade Ibogaine</a></li>
+        <li><time datetime="2026-09-28">Sep 28, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026103733/ea030680701ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Announces Exclusive U.S. Ibogaine Licence for Texas Ibogaine Research Corporation</a></li>
+        <li><time datetime="2026-09-14">Sep 14, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026099451/ea030532701ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Establishes Texas Ibogaine Research Corporation to Advance U.S. Ibogaine Development</a></li>
+        <li><time datetime="2026-04-23">Apr 23, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026047089/ea028743701ex99-1.htm" target="_blank" rel="noopener">Psyence BioMed Initiates Patient Dosing in Phase IIb Trial Evaluating NPX-5 for Adjustment Disorder</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="sec-dark inv-band" aria-labelledby="iv-h">
+  <div class="wrap">
+    <div class="inv-head">
+      <div class="reveal">
+        <p class="eyebrow">Investor information</p>
+        <h2 id="iv-h">Go deeper with Psyence BioMed.</h2>
+      </div>
+      <p class="inv-contact reveal" style="--d:.08s">Investor inquiries: <a href="mailto:ir@psyencebiomed.com">ir@psyencebiomed.com</a><br>Michael Kydd, Investor Relations Advisor: <a href="mailto:michael@psyencebiomed.com">michael@psyencebiomed.com</a><br>Tel <a href="tel:+14164771708">+1 416-477-1708</a><sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <ul class="actions reveal">
+      <li><a class="act act-primary" href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026086123/ea030057901ex99-1.htm" target="_blank" rel="noopener"><span class="act-k">August 2026</span><span class="act-t">View Investor Presentation</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="act" href="https://psyencebiomed.com/investors/financials/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><span class="act-k">Annual and interim</span><span class="act-t">Explore Financial Results</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="act" href="https://psyencebiomed.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=alerts" target="_blank" rel="noopener"><span class="act-k">Company email list</span><span class="act-t">Sign up for investor updates</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="act" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001985062&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><span class="act-k">Forms 20-F and 6-K</span><span class="act-t">Read the SEC filings</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo-white.png" width="400" height="101" alt="Psyence BioMed"></p>
+  <p class="footer-links"><a href="https://psyencebiomed.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001985062&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://psyencebiomed.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=footer-alerts" target="_blank" rel="noopener">Investor updates by email</a><a href="https://psyencebiomed.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">psyencebiomed.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1">&ldquo;Psyence BioMed Provides Corporate Update on U.S. Ibogaine Program and Australian Trial&rdquo;, press release, Dec 1, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026125176/ea031339101ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026125176/0001213900-26-125176-index.htm" target="_blank" rel="noopener">Form 6-K filed Dec 1, 2026</a></li>
+  <li id="fn-2">Unaudited condensed consolidated interim financial statements for the three and six months ended September 30, 2026 and 2025, <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026122017/ea031250801ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026122017/0001213900-26-122017-index.htm" target="_blank" rel="noopener">Form 6-K filed Nov 19, 2026</a>: cash, total liabilities, net loss, shares issued under the equity line, common shares outstanding</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026086123/ea030057901ex99-1.htm" target="_blank" rel="noopener">Investor Presentation, August 2026</a>, furnished as Exhibit 99.1 to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026086123/0001213900-26-086123-index.htm" target="_blank" rel="noopener">Form 6-K filed Aug 6, 2026</a>: portfolio, trial design, FDA pre-IND feedback, WHO palliative care figures, the U.S. Executive Order</li>
+  <li id="fn-4">&ldquo;Psyence BioMed Completes PsyLabs Investment as Ibogaine Milestones Are Met&rdquo;, press release, Oct 21, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026111174/ea030919001ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026111174/0001213900-26-111174-index.htm" target="_blank" rel="noopener">Form 6-K filed Oct 21, 2026</a></li>
+  <li id="fn-5">&ldquo;Psyence BioMed Partners with DEA-Registered Benuvia Operations to Establish U.S. Manufacture of Pharmaceutical-Grade Ibogaine&rdquo;, press release, Oct 5, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026106630/ea030759201ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026106630/0001213900-26-106630-index.htm" target="_blank" rel="noopener">Form 6-K filed Oct 5, 2026</a></li>
+  <li id="fn-6">&ldquo;Psyence BioMed Announces Exclusive U.S. Ibogaine Licence for Texas Ibogaine Research Corporation&rdquo;, press release, Sep 28, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026103733/ea030680701ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026103733/0001213900-26-103733-index.htm" target="_blank" rel="noopener">Form 6-K filed Sep 28, 2026</a>, with the binding term sheet dated Sep 25, 2026 as Exhibit 10.1</li>
+  <li id="fn-7">&ldquo;Psyence BioMed Announces Strategic Ibogaine Investment&rdquo;, press release, Sep 23, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026102358/ea030630801ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026102358/0001213900-26-102358-index.htm" target="_blank" rel="noopener">Form 6-K filed Sep 23, 2026</a></li>
+  <li id="fn-8">&ldquo;Psyence BioMed Initiates Patient Dosing in Phase IIb Trial Evaluating NPX-5 for Adjustment Disorder&rdquo;, press release, Apr 23, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026047089/ea028743701ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026047089/0001213900-26-047089-index.htm" target="_blank" rel="noopener">Form 6-K filed Apr 23, 2026</a></li>
+  <li id="fn-9">&ldquo;Psyence BioMed Expands Australian Clinical Site Network to Five Sites, Advancing NPX-5&ndash;Supported Clinical Activities&rdquo;, press release, Apr 8, 2026, furnished as <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026043636/ea028637501ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1</a> to a <a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026043636/0001213900-26-043636-index.htm" target="_blank" rel="noopener">Form 6-K filed Apr 15, 2026</a></li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/1985062/000121390026070607/0001213900-26-070607-index.htm" target="_blank" rel="noopener">Form 20-F for the fiscal year ended March 31, 2026</a>, filed Jun 22, 2026: audited cash and net loss</li>
+  <li id="fn-11"><a href="https://psyencebiomed.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=psyence-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">psyencebiomed.com</a>, home page, viewed Dec 11, 2026: &ldquo;our physician-led company is headed by an experienced entrepreneur Jody Aufrichtig (CEO) with Dr. Neil Maresky, a physician&rdquo;</li>
+</ol>
+<p class="fn-note">Psyence Biomedical Ltd. is a foreign private issuer: it files annual reports on Form 20-F and furnishes interim results and news on Form 6-K rather than Forms 10-K and 10-Q. Its risk factors are in the most recent Form 20-F.<sup class="fn"><a href="#fn-10">10</a></sup></p>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Psyence BioMed investor relations website. It is not affiliated with, endorsed by, or maintained by Psyence Biomedical Ltd. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://psyencebiomed.com/investors/">psyencebiomed.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the conduct, timing, cost and outcome of the NPX-5 Phase 2b trial and the availability of topline data in 2027; the conclusion of a definitive license and supply agreement between Texas Ibogaine Research Corporation and Psyence Labs Ltd.; DEA, FDA and other regulatory processes, including import permits, quotas and any investigational new drug application; the manufacture and delivery of cGMP ibogaine; the related-party relationship with Psyence Labs Ltd., a significant shareholder; the sufficiency of the company's cash resources and its need for additional capital, including sales under its at-the-market and equity line facilities and the dilution they cause; and continued listing on the Nasdaq Capital Market. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Psyence Biomedical's Form 20-F for the year ended March 31, 2026, its unaudited interim financial statements for the six months ended September 30, 2026 (Form 6-K filed November 19, 2026), its August 2026 investor presentation and its releases through December 1, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+/* Source-to-clinic chain: its own pause (off-screen, hidden tab, user button). The hero motif is handled by motion.js. */
+(function(){var c=document.getElementById('chain'),b=document.querySelector('[data-chain-toggle]');
+if(!c||!b)return;var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){b.hidden=true;return}
+var vis=true,user=false;function set(){c.classList.toggle('paused',user||!vis||document.hidden)}
+b.addEventListener('click',function(){user=!user;b.setAttribute('aria-pressed',user?'true':'false');b.textContent=user?'Play animation':'Pause animation';set()});
+new IntersectionObserver(function(en){en.forEach(function(e){vis=e.isIntersecting});set()},{threshold:0}).observe(c);
+document.addEventListener('visibilitychange',set)})();
+</script>
+</body>
+</html>
