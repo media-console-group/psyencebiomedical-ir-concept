@@ -193,11 +193,11 @@ sup.fn+sup.fn{margin-left:3px}
 .site-nav :focus-visible{outline-color:var(--accent-2-lt)}
 
 /* ---------- the split: one 50/50 seam, text on the wrap edge, the mass half sized by the copy ---------- */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:clip}
+.split{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:clip}
 .half{position:relative;min-width:0}
 .half-in{padding:clamp(64px,7.5vw,104px) clamp(30px,4.4vw,68px)}
-.split>.half:first-child>.half-in{padding-left:max(22px,calc(100% - var(--wrap)/2))}
-.split>.half:last-child>.half-in{padding-right:max(22px,calc(100% - var(--wrap)/2))}
+.split>.half:first-child>.half-in{padding-left:max(22px,calc((100cqw - var(--wrap))/2))}
+.split>.half:last-child>.half-in{padding-right:max(22px,calc((100cqw - var(--wrap))/2))}
 .half-in>*+*{margin-top:20px}
 .half.photo{margin:0;min-height:440px}
 .half.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -352,22 +352,10 @@ footer{background:var(--deep-2)}
 .sources li{margin-bottom:6px}
 .sources a{color:oklch(0.93 0.03 185.2);text-decoration:underline;text-underline-offset:2px}
 
-/* ---------- full-bleed photo strips at the photos' native 2.86:1 ---------- */
-.strip-top{padding-top:0}
-.strip-foot{padding-bottom:0}
-.strip{margin:0;position:relative}
-.strip img{width:100%;height:auto;aspect-ratio:1600/560;object-fit:cover}
-.strip figcaption{position:absolute;left:0;bottom:0;padding:9px 22px 10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;color:#fff;background-color:oklch(0.24 0.040 185.2 / .88)}
-.strip-top .duo{margin-top:clamp(56px,7vw,92px)}
-.strip-foot .duo{margin-bottom:clamp(56px,7vw,92px)}
-.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,76px);align-items:start}
-.duo-a>*+*{margin-top:20px}
-.duo .pipe{margin-top:0!important}
-.duo-b{align-items:center}
 .split-57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .split-57 .people{grid-template-columns:minmax(0,1fr);gap:10px}
 .split-57 .people li{padding:14px 16px}
-@media (min-width:901px){.strip-top .duo{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.strip-top{padding-bottom:clamp(56px,6vw,80px)}.split-57>.half>.half-in{padding-top:clamp(52px,5vw,68px);padding-bottom:clamp(52px,5vw,68px)}}
+@media (min-width:901px){.split-57>.half>.half-in{padding-top:clamp(52px,5vw,68px);padding-bottom:clamp(52px,5vw,68px)}}
 .nav-tick{color:oklch(0.86 0.02 185.2);border-color:var(--line-d)}
 
 /* ---------- responsive ---------- */
@@ -391,7 +379,6 @@ footer{background:var(--deep-2)}
   .proofs>div:first-child{border-top:0}
   .proofs dd{margin:0}
   .chain-head,.inv-head,.duo,.split-57{grid-template-columns:minmax(0,1fr)}
-  .strip img{aspect-ratio:16/9}
   .chain-track{left:44px;right:auto;top:46px;bottom:46px;width:6px;height:auto}
   .chain-rail{background:repeating-linear-gradient(to bottom,var(--accent-3) 0 10px,transparent 10px 16px)}
   .chain-charge{left:50%;top:100%}
@@ -416,6 +403,26 @@ footer{background:var(--deep-2)}
 }
 .fn-note{margin-top:18px;font-size:.82rem;line-height:1.5;color:oklch(0.80 0.015 185.2);max-width:72ch}
 .fn-note .fn a{color:var(--accent-2)}
+/* ---------- section head + photo plate paired with its content ---------- */
+.band-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:end}
+.band-head>div>*+*{margin-top:20px}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);margin-top:clamp(44px,5vw,64px);align-items:stretch}
+.pair-r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pair .pipe{margin-top:0!important}
+.plate{margin:0;position:relative;min-height:340px;border-radius:12px;overflow:hidden;background-color:var(--tint)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#programs .plate img{object-position:40% 50%}
+#npx5 .plate img{object-position:55% 50%}
+.plate figcaption{position:absolute;left:0;bottom:0;padding:9px 16px 10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;color:#fff;background-color:oklch(0.24 0.040 185.2 / .88);border-top-right-radius:8px}
+@media (max-width:900px){
+  .band-head,.pair,.pair-r{grid-template-columns:minmax(0,1fr)}
+  .plate{min-height:0;aspect-ratio:16/10}
+  .pair-r .plate{order:-1}
+}
+#programs .pair{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media (max-width:900px){#programs .pair{grid-template-columns:minmax(0,1fr)}}
+#programs{padding-bottom:clamp(52px,5vw,64px)}
+.half-in>.news-list{margin-top:28px}
 /* mc:surface */
 /* ===== Psyence BioMed surface system: the bond sheet. Derived from the PBM mark, whose hexagons meet at
    60 and 120 degrees: every band is ruled on those two bond angles, polarity-flipped per stock (printed dark
@@ -532,18 +539,21 @@ footer{background:var(--deep-2)}
   </div>
 </section>
 
-<section id="programs" class="sec-white strip-band strip-top" aria-labelledby="pg-h">
-  <figure class="strip">
-    <img src="img/capsules.jpg" width="1600" height="560" alt="Capsules on a pale surface, in the sage duotone the company uses across its website" loading="lazy">
-    <figcaption>Photo: psyencebiomed.com</figcaption>
-  </figure>
-  <div class="wrap duo">
-    <div class="duo-a">
+<section id="programs" class="sec-white" aria-labelledby="pg-h">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
       <p class="eyebrow reveal">Two nature-derived programs</p>
       <h2 id="pg-h" class="reveal">Psilocybin in the clinic. Ibogaine on the way to it.</h2>
+      </div>
       <p class="reveal">Psyence BioMed develops non-synthetic psilocybin and ibogaine medicines for unmet mental health needs, with an evidence-based approach aimed at FDA approval.<sup class="fn"><a href="#fn-1">1</a></sup> Both compounds come from PsyLabs, which grows, extracts and purifies them in a GMP-compliant facility; the company describes the result as an integrated platform that connects clinical development, manufacturing and commercialization.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
     </div>
-    <div class="pipe reveal" data-viz role="figure" aria-labelledby="pipe-cap">
+    <div class="pair">
+      <figure class="plate">
+        <img src="img/capsules.jpg" width="1150" height="700" alt="Capsules on a pale surface, in the sage duotone the company uses across its website" loading="lazy">
+        <figcaption>Photo: psyencebiomed.com</figcaption>
+      </figure>
+      <div class="pipe" data-viz role="figure" aria-labelledby="pipe-cap">
         <p class="pipe-cap" id="pipe-cap">Development portfolio, per the company&rsquo;s August 2026 presentation and December 2026 update<sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p>
         <div class="pipe-scale" aria-hidden="true"><span>Preclinical</span><span>Phase 1</span><span>Phase 2</span><span>Phase 3</span></div>
         <ol class="pipe-rows">
@@ -552,28 +562,33 @@ footer{background:var(--deep-2)}
           <li><p class="pr-name"><b>Psilocybin</b></p><p class="pr-ind">Alcohol Use Disorder</p><span class="bar bar-open" style="--w:25%"><i>In development</i></span></li>
         </ol>
       </div>
+    </div>
   </div>
 </section>
 
-<section id="npx5" class="sec-tint strip-band strip-foot" aria-labelledby="np-h">
-  <div class="wrap duo duo-b">
-    <div class="duo-a">
+<section id="npx5" class="sec-tint" aria-labelledby="np-h">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
       <p class="eyebrow reveal">NPX-5 &middot; Phase 2b &middot; Australia</p>
       <h2 id="np-h" class="reveal">A randomized, double-blind psilocybin trial in palliative oncology.</h2>
+      </div>
       <p class="reveal">The trial treats adjustment disorder in patients with a cancer diagnosis in a palliative care setting. It has grown from a single site at initiation to five, all active, recruiting and dosing, with topline results anticipated in 2027.<sup class="fn"><a href="#fn-1">1</a></sup> The World Health Organization counts 56.8 million people who need palliative care, of whom about 14% receive it, as cited in the company&rsquo;s presentation.<sup class="fn"><a href="#fn-3">3</a></sup></p>
     </div>
-    <ul class="ruled reveal">
+    <div class="pair pair-r">
+      <ul class="ruled reveal">
         <li><b>Design</b><span>87 patients across three dose arms, 1&nbsp;mg, 10&nbsp;mg and 25&nbsp;mg of NPX-5, with psychotherapy.<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
         <li><b>Endpoint</b><span>Change in anxiety symptoms (HAM-A) at week 10; depression and adjustment-disorder measures are secondary.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></span></li>
         <li><b>Sites</b><span>Empax Centre (Perth), Mind Medicine Australia Clinic and Paratus Clinical Research (Melbourne), Ramsay Health Care and NeuroCentrix.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></span></li>
         <li><b>Milestones</b><span>First patient dosed with NPX-5, announced April 23, 2026<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup>; FDA pre-IND feedback received<sup class="fn"><a href="#fn-3">3</a></sup>; registered as NCT07072728, run by CRO Southern Star Research.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
         <li><b>Rebate</b><span>Australia&rsquo;s 48.5% R&amp;D tax incentive returned about US$710,000 in cash on November 10, 2026.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
       </ul>
+      <figure class="plate">
+        <img src="img/lab-dish.jpg" width="1200" height="700" alt="Forceps placing plant material on a laboratory weighing dish" loading="lazy">
+        <figcaption>Photo: psyencebiomed.com</figcaption>
+      </figure>
+    </div>
   </div>
-  <figure class="strip">
-    <img src="img/lab-dish.jpg" width="1600" height="560" alt="Forceps placing plant material on a laboratory weighing dish" loading="lazy">
-    <figcaption>Photo: psyencebiomed.com</figcaption>
-  </figure>
 </section>
 
 <section id="source" class="sec-dark chain-band" aria-labelledby="sc-h">
